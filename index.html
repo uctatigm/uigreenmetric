@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>UC TATI | Sustainable Campus</title>
+  <!-- Google Fonts: Elegant script + Montserrat -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Dancing+Script:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(135deg, #ffffff 0%, #d4e8d0 25%, #2d5a2a 65%, #000000 100%);
+      color: #eef5e9;
+    }
+
+    /* ========== NAVBAR ========== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      padding: 0.4rem 2rem;
+      background: linear-gradient(135deg, rgba(30, 70, 40, 0.85), rgba(255, 255, 255, 0.75));
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(120, 180, 85, 0.3);
+    }
+
+    .logo {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .logo-img {
+      height: 45px;
+      width: auto;
+      object-fit: contain;
+      transition: transform 0.2s;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+    }
+
+    .logo-img:hover {
+      transform: scale(1.03);
+    }
+
+    .logo-text {
+      background: rgba(30, 70, 40, 0.8);
+      padding: 0.3rem 1rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-left: 2px solid #8bcb6b;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #1a3a1e;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.8rem;
+      transition: 0.2s;
+      letter-spacing: 0.5px;
+      padding: 0.2rem 0;
+    }
+
+    .nav-links a:hover {
+      color: #4a8a3a;
+      transform: translateY(-2px);
+    }
+
+    .search-btn {
+      font-family: 'Montserrat', sans-serif;
+      background: rgba(50, 100, 60, 0.7);
+      border: 1px solid #8bcb6b;
+      border-radius: 50px;
+      padding: 0.4rem 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #1a3a1e;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .search-btn i {
+      font-size: 0.85rem;
+      color: #2a5a2a;
+    }
+
+    .search-btn:hover {
+      background: rgba(100, 160, 80, 0.8);
+      transform: translateY(-2px);
+    }
+
+    /* SEARCH MODAL */
+    .search-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .search-modal.active {
+      display: flex;
+    }
+
+    .search-container {
+      background: rgba(30, 60, 35, 0.9);
+      backdrop-filter: blur(15px);
+      border-radius: 60px;
+      padding: 1rem 2rem;
+      width: 80%;
+      max-width: 600px;
+      display: flex;
+      gap: 1rem;
+      border: 1px solid #8bcb6b;
+      animation: fadeInScale 0.3s ease;
+    }
+
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .search-container input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 1rem 0;
+      font-size: 1.2rem;
+      color: white;
+      font-family: 'Montserrat', sans-serif;
+      outline: none;
+    }
+
+    .search-container input::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .search-container button {
+      background: #4a8a3a;
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .close-search {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 2rem;
+      color: white;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    /* ========== HERO SECTION - SPLIT LAYOUT ========== */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 100px 5% 60px;
+      background-image: url('https://images.pexels.com/photos/724102/pexels-photo-724102.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.7) 50%, rgba(0, 0, 0, 0.85) 100%);
+      z-index: 0;
+    }
+
+    .hero-left {
+      flex: 1;
+      min-width: 300px;
+      max-width: 600px;
+      z-index: 2;
+    }
+
+    .hero-left .eyebrow {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.6rem;
+      color: #c8f0b0;
+      margin-bottom: 0.5rem;
+      letter-spacing: 2px;
+    }
+
+    .hero-left .main-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 4rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0.5rem 0;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-left .main-title .line1 {
+      display: block;
+      background: linear-gradient(135deg, #f9ffec, #b8f28a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-left .main-title .line2 {
+      display: block;
+      font-size: 3.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #d4ffb0, #7bcb4a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-left .description {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #d4ecd0;
+      margin: 1.5rem 0;
+      max-width: 500px;
+    }
+
+    .hero-left .btn-learn {
+      font-family: 'Montserrat', sans-serif;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(80, 140, 70, 0.8);
+      backdrop-filter: blur(8px);
+      border: 1px solid #9be06c;
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      letter-spacing: 1px;
+    }
+
+    .hero-left .btn-learn:hover {
+      background: #5aae4a;
+      transform: translateY(-3px);
+      gap: 16px;
+    }
+
+    .hero-right {
+      flex: 1;
+      min-width: 280px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eco-circle {
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(100, 180, 80, 0.3), rgba(40, 90, 35, 0.5));
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      border: 1px solid rgba(140, 210, 100, 0.6);
+      box-shadow: 0 0 50px rgba(100, 200, 80, 0.2);
+      animation: floatCircle 4s ease-in-out infinite;
+    }
+
+
+    @keyframes floatCircle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .eco-circle i {
+      font-size: 4rem;
+      color: #b8f28a;
+      margin-bottom: 1rem;
+    }
+
+    .eco-circle .circle-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem;
+      color: #e2ffc7;
+    }
+
+    .eco-circle .small-text {
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+      letter-spacing: 2px;
+    }
+	  
+
+    /* Container & rest - NO BACKGROUND */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+	  
+	  /* Target the text content inside stat-card (excluding the number) */
+.stat-card {
+  color: #ffffff;  /* White text for all content inside stat-card */
+}
+
+/* Or specifically target the text nodes */
+.stat-card br + span,
+.stat-card .stat-text {
+  color: #e0f0d8;
+}
+
+/* More precise - target the text after the number */
+.stat-card {
+  font-size: 0.75rem;
+  color: #d4f0c4;  /* Light green text */
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+	  
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      margin: 3rem 0;
+    }
+
+.stat-card {
+  background: #26482E;
+  backdrop-filter: none;
+  border-radius: 28px;
+  padding: 1rem 0.8rem;
+  text-align: center;
+  border: 1px solid rgba(100, 150, 70, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  max-width: 220px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Stats grid - slightly larger cards */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 220px));
+  gap: 1.5rem;
+  margin: 2rem 0;
+  justify-content: center;
+}
+
+/* Plant/leaf overlay - KEPT but background now solid white */
+.stat-card::before {
+  content: "🌿";
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  font-size: 3.2rem;
+  opacity: 0.12;
+  pointer-events: none;
+  transform: rotate(-15deg);
+}
+
+.stat-card::after {
+  content: "🍃";
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  font-size: 2.8rem;
+  opacity: 0.1;
+  pointer-events: none;
+  transform: rotate(25deg);
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+  border-color: #8bcb6b;
+  background: #ffffff;
+}
+
+.stat-number {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #C0FAC9;
+  display: inline-block;
+  margin-bottom: 0.25rem;
+  animation: countUp 0.6s ease-out forwards;
+}
+
+/* Style for stat card text */
+.stat-card i {
+  font-size: 1.4rem;
+  color: #4a8a3a;
+  margin-bottom: 0.4rem;
+  display: inline-block;
+}
+
+.stat-card br {
+  display: none;
+}
+
+.stat-card small {
+  font-size: 0.65rem;
+  color: #3a6a2a;
+  display: block;
+  margin-top: 0.25rem;
+  font-weight: 500;
+}
+
+/* Count-up animation */
+@keyframes countUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+ .panel {
+  display: none;
+  background: transparent;
+  backdrop-filter: none;
+  border-radius: 40px;
+  padding: 2rem;
+  margin: 2rem 0;
+  border: none;
+  color: #1a3a1e;
+}
+
+    .panel.active {
+      display: block;
+    }
+	  
+	   /* About Us & Organization Chart Section */
+    .about-section {
+      background-image: url('https://i.imgur.com/CnG5sT1.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      border-radius: 32px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      position: relative;
+      animation: fadeInUp 0.6s ease-out;
+    }
+    
+    /* Overlay for better text readability */
+    .about-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+   
+      border-radius: 32px;
+      z-index: 0;
+    }
+    
+    .about-section > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* NEW: Two-column layout for About Us */
+    .about-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+    }
+    
+    .about-text-col {
+      flex: 1.2;
+      min-width: 250px;
+    }
+    
+    .about-image-col {
+      flex: 0.8;
+      min-width: 250px;
+      text-align: center;
+    }
+    
+    .about-image-col img {
+      width: 100%;
+      max-width: 350px;
+      border-radius: 24px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      border: 2px solid #8bcb6b;
+      background: white;
+    }
+    
+    .about-image-col img:hover {
+      transform: scale(1.02);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .about-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #1a4a1a;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .about-title i {
+      color: #4a8a3a;
+      font-size: 2rem;
+    }
+
+    .about-text {
+  color: #2a4a2a;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+
+
+    }
+
+.solar-section {
+  background-image: url('https://i.imgur.com/Q0W3Zzu.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 32px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  position: relative;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Overlay for better text readability */
+.solar-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 32px;
+  z-index: 0;
+}
+
+.solar-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Two-column layout - IMAGE ON LEFT, TEXT ON RIGHT */
+.solar-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: center;
+  flex-direction: row;
+}
+
+.solar-text-col {
+  flex: 1.2;
+  min-width: 250px;
+  text-align: left;
+}
+
+.solar-image-col {
+  flex: 0.8;
+  min-width: 250px;
+  text-align: center;
+  order: -1;
+}
+
+.solar-image-col img {
+  width: 100%;
+  max-width: 350px;
+  border-radius: 24px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  border: 2px solid #8bcb6b;
+  background: white;
+}
+
+.solar-image-col img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+/* Remove placeholder - hide broken image icon */
+.solar-image-col img[src=""],
+.solar-image-col img:not([src]),
+.solar-image-col img[src="#"] {
+  display: none;
+}
+
+/* Or simply ensure image always shows without placeholder text */
+.solar-image-col img {
+  object-fit: cover;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SOLAR TITLE - Aligned with text column */
+.solar-section {
+  position: relative;
+}
+
+.solar-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #1a4a1a;
+  margin-bottom: 1rem;
+  margin-left: auto;           /* Push to right side */
+  width: calc(60% - 1rem);     /* Match text column width (flex: 1.2 approx 60%) */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid #ffffff;
+  padding-top: 0.75rem;
+  justify-content: flex-start;  /* Align content to left within the title container */
+  text-align: left;
+}
+
+.solar-title i {
+  color: #4a8a3a;
+  font-size: 2rem;
+}
+.solar-text {
+  color: #BCBCBC;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+.social-links {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  justify-content: flex-start;
+}
+
+.social-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #4a8a3a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  color: white;
+  font-size: 1.0rem;
+}
+
+.social-icon:hover {
+  transform: translateY(-5px) scale(1.1);
+}
+
+.social-icon.fb:hover { background: #1877f2; }
+.social-icon.ig:hover { background: radial-gradient(circle at 30% 110%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+.social-icon.yt:hover { background: #ff0000; }
+.social-icon.tiktok:hover { background: #000000; }
+    /* Organization Chart - Updated according to the provided image content (English translation) */
+    .org-chart {
+background: rgba(255, 255, 255, 0.20);
+      backdrop-filter: blur(10px);
+      border-radius: 32px;
+      padding: 2rem;
+      border: 1px solid rgba(100, 150, 70, 0.3);
+      animation: fadeInUp 0.6s ease-out 0.2s both;
+    }
+
+    .org-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #1a4a1a;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    
+    .acronym-box {
+      background: #e8f5e5;
+      border-radius: 20px;
+      padding: 0.5rem 1rem;
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: center;
+      margin-top: 0.5rem;
+    }
+    
+    .acronym-item {
+      font-size: 0.7rem;
+      color: #2a4a2a;
+      background: white;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    .org-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .org-level {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .org-card {
+      background: linear-gradient(135deg, #e8f5e5, #c8e0b8);
+      border-radius: 20px;
+      padding: 0.7rem 1rem;
+      text-align: center;
+      min-width: 180px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 1px solid #8bcb6b;
+      flex: 1 0 auto;
+      max-width: 220px;
+    }
+
+    .org-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .org-name {
+      font-weight: 800;
+      color: #1a4a1a;
+      font-size: 0.8rem;
+    }
+
+    .org-role {
+
+      font-size: 0.65rem;
+      color: #4a6a3a;
+      margin-top: 0.25rem;
+    }
+    
+    .org-multi {
+      font-size: 0.6rem;
+      color: #4a6a3a;
+      margin-top: 0.2rem;
+    }
+
+    .connector-line {
+      text-align: center;
+      font-size: 1.2rem;
+      color: #8bcb6b;
+      margin: 0.3rem 0;
+    }
+
+    /* ===== Gallery Section inside Environment Panel - WHITE BACKGROUND WITH LOW OPACITY ===== */
+  .gallery-section {
+  margin: 2rem 0 1rem 0;
+  background: rgba(255, 255, 255, 0.50);
+  backdrop-filter: blur(8px);
+  border-radius: 32px;
+  padding: 1.5rem;
+  border-left: 4px solid #8bcb6b;
+}
+
+    .gallery-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #1a3a1e;
+    }
+
+    .gallery-desc {
+      font-size: 0.8rem;
+      margin-bottom: 1.5rem;
+      color: #1a3a1e;
+      line-height: 1.5;
+    }
+
+    .poster-slider {
+      position: relative;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.1);
+      border-radius: 28px;
+      padding: 1rem;
+      backdrop-filter: blur(2px);
+    }
+
+    .slider-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .slider-main {
+      flex: 1;
+      min-width: 260px;
+      text-align: center;
+    }
+
+  .slider-main img {
+  max-width: 100%;
+  max-height: 380px;
+  border-radius: 24px;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: transform 0.2s;
+  object-fit: contain;
+  background: #ffffff;
+  border: 1px solid rgba(139, 203, 107, 0.5);
+}
+
+    .slider-main img:hover {
+      transform: scale(1.01);
+    }
+
+    .slider-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .slider-btn {
+      background: #2c5a2c;
+      border: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 60px;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slider-btn:hover {
+      background: #5eae4a;
+      transform: scale(1.05);
+    }
+
+    .slide-caption {
+      margin-top: 1rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      font-style: normal;
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 60px;
+      color: white;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1.2rem;
+    }
+
+    .gallery-action {
+      background: #2d6a2a;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.2s;
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      font-family: 'Montserrat', sans-serif;
+      gap: 8px;
+      opacity: 0.9;
+    }
+
+    .gallery-action:hover {
+      background: #1a4a1a;
+      transform: translateY(-2px);
+      opacity: 1;
+    }
+
+    /* LIGHTBOX MODAL */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(12px);
+      z-index: 300;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(100, 200, 80, 0.4);
+      border: 2px solid #9be06c;
+    }
+
+    .lightbox-caption {
+      margin-top: 1.2rem;
+      color: #e2ffc7;
+      font-size: 1rem;
+      background: rgba(0,0,0,0.6);
+      padding: 0.5rem 1.5rem;
+      border-radius: 60px;
+    }
+
+    .close-lightbox {
+      position: absolute;
+      top: 25px;
+      right: 35px;
+      font-size: 2.5rem;
+      color: white;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .download-lightbox-btn {
+      position: absolute;
+      bottom: 30px;
+      background: #4a8a3a;
+      border: none;
+      padding: 0.7rem 1.6rem;
+      border-radius: 60px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* ===== COLLAPSIBLE MEMO SECTION ===== */
+    .collapsible-memo {
+      background: rgba(20, 50, 25, 0.7);
+      border-radius: 28px;
+      margin: 1.5rem 0;
+      overflow: hidden;
+    }
+
+.memo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  background: rgba(255, 255, 255, 0.60);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: 0.2s;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+    .memo-header:hover {
+      background: rgba(50, 100, 60, 0.9);
+    }
+
+    .memo-title-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .memo-title-area i {
+      font-size: 0.9rem;
+      color: #1a3a1e;
+    }
+
+    .memo-title-area h4 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #1a3a1e;
+    }
+
+    .memo-stats {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .view-badge {
+      background: #2d5a2a;
+      padding: 0.3rem 1rem;
+      border-radius: 60px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+		 color: #ffffff;
+      gap: 6px;
+    }
+
+    .toggle-icon {
+      font-size: 1.2rem;
+      transition: transform 0.3s ease;
+    }
+
+    .memo-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease-out;
+      background: rgba(10, 30, 18, 0.5);
+    }
+
+
+    .memo-content.open {
+      max-height: 600px;
+      transition: max-height 0.5s ease-in;
+    }
+
+    .memo-inner {
+      padding: 1.5rem;
+    }
+
+    .pdf-viewer {
+      background: #1a3a1a;
+      border-radius: 20px;
+      padding: 1rem;
+      margin: 1rem 0;
+      text-align: center;
+    }
+
+    .pdf-viewer iframe {
+      width: 100%;
+      height: 400px;
+      border-radius: 16px;
+      border: none;
+    }
+
+    .pdf-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .pdf-btn {
+      background: #4a8a3a;
+      border: none;
+      padding: 0.6rem 1.5rem;
+      border-radius: 40px;
+      color: white;
+	font-family: montserrat;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pdf-btn:hover {
+      background: #6aae5a;
+      transform: translateY(-2px);
+    }
+
+    .achievements-list {
+      margin-top: 2rem;
+    }
+
+    .achievements-list h4 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      color: #d4ffb0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .achievement-item {
+      background: rgba(30, 65, 40, 0.5);
+      border-radius: 20px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      transition: 0.2s;
+      border-left: 3px solid #8bcb6b;
+    }
+
+    .achievement-item:hover {
+      background: rgba(50, 100, 60, 0.6);
+      transform: translateX(5px);
+    }
+
+    .achievement-icon {
+      font-size: 2rem;
+      color: #b5ff8a;
+    }
+
+    .achievement-content {
+      flex: 1;
+    }
+
+    .achievement-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .achievement-desc {
+      font-size: 0.75rem;
+      opacity: 0.9;
+    }
+
+    .hit-badge {
+      background: #ff8c42;
+      padding: 0.3rem 0.8rem;
+      border-radius: 60px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .hit-badge:hover {
+      background: #ffaa66;
+      transform: scale(1.05);
+    }
+
+    /* MORPH DESIGN FOR PROGRAM GALLERY */
+    .programs-morph-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .morph-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(4px);
+      border-radius: 2rem;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      border: 1px solid rgba(100, 150, 70, 0.3);
+      box-shadow: 0 12px 28px -8px rgba(0,0,0,0.15);
+    }
+
+    .morph-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 25px 35px -12px rgba(0,0,0,0.25);
+      border-color: #6aae5a;
+    }
+
+    .morph-img-area {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .morph-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .morph-card:hover .morph-img {
+      transform: scale(1.08);
+    }
+
+    .morph-year {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: #2d7a2d;
+      padding: 0.35rem 1rem;
+      border-radius: 60px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: white;
+      backdrop-filter: blur(4px);
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      z-index: 2;
+    }
+
+    .morph-content {
+      padding: 1.4rem;
+    }
+
+    .morph-title {
+      font-size: 1.0rem;
+      font-weight: 800;
+      color: #1a4a1a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 0.6rem;
+    }
+
+    .morph-title i {
+      color: #4a8a3a;
+      font-size: 1.2rem;
+    }
+
+    .morph-desc {
+      font-size: 0.70rem;
+      line-height: 1.5;
+      color: #2a4a2a;
+      margin-bottom: 1rem;
+      text-align: justify;
+    }
+
+    /* Action buttons row - static share buttons + read more */
+    .morph-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      padding-top: 0.7rem;
+      border-top: 1px dashed rgba(80, 130, 60, 0.4);
+      margin-top: 0.5rem;
+    }
+
+    .share-group {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 0.8rem;
+      text-decoration: none;
+      transition: 0.2s;
+      cursor: pointer;
+      color: white;
+    }
+
+    .share-fb {
+      background: #1877f2;
+    }
+
+    .share-fb:hover {
+      background: #0d6ad0;
+      transform: translateY(-2px);
+    }
+
+    .share-wa {
+      background: #25d366;
+    }
+
+    .share-wa:hover {
+      background: #1da851;
+      transform: translateY(-2px);
+    }
+
+    .share-ig {
+      background: radial-gradient(circle at 30% 110%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+    }
+
+    .share-ig:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    .readmore-link {
+      background: #4a8a3a;
+      color: white;
+      padding: 0.3rem 1rem;
+      border-radius: 60px;
+      font-size: 0.5rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.2s;
+    }
+
+    .readmore-link:hover {
+      background: #2d6a2a;
+      transform: translateY(-2px);
+    }
+
+    /* Filter Bar Styles */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(8px);
+      padding: 0.8rem 1.5rem;
+      border-radius: 60px;
+      margin-bottom: 2rem;
+    }
+    
+    .filter-label {
+      font-weight: 600;
+      color: #1a4a1a;
+      font-size: 0.85rem;
+    }
+    
+    .filter-buttons {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    
+    .filter-btn {
+      background: rgba(50, 100, 60, 0.7);
+      border: 1px solid #8bcb6b;
+      padding: 0.4rem 1rem;
+      border-radius: 60px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: 'Montserrat', sans-serif;
+    }
+    
+    .filter-btn:hover {
+      background: #4a8a3a;
+      transform: translateY(-2px);
+    }
+    
+    .filter-btn.active {
+      background: #2d6a2a;
+      border-color: #ffd966;
+      color: #ffd966;
+    }
+    
+    .sort-buttons {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .sort-btn {
+      background: rgba(50, 100, 60, 0.7);
+      border: 1px solid #8bcb6b;
+      padding: 0.4rem 1rem;
+      border-radius: 60px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: 'Montserrat', sans-serif;
+    }
+    
+    .sort-btn:hover {
+      background: #4a8a3a;
+      transform: translateY(-2px);
+    }
+    
+    .sort-btn.active {
+      background: #2d6a2a;
+      border-color: #ffd966;
+      color: #ffd966;
+    }
+
+    /* Updated Footer with Gradient Background, Logo and Copyright */
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding: 1.5rem;
+      border-top: 1px solid rgba(110, 170, 70, 0.4);
+      font-size: 0.75rem;
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+    }
+    
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    
+    .footer-logo {
+      height: 80px;
+
+      width: auto;
+      object-fit: contain;
+      margin-bottom: 0.5rem;
+    }
+    
+    .footer-text {
+      line-height: 1.6;
+    }
+    
+    .footer-copyright {
+      font-weight: 600;
+      margin-top: 0.3rem;
+    }
+    
+    .footer-rights {
+      font-size: 0.7rem;
+      opacity: 0.8;
+      margin-top: 0.2rem;
+    }
+
+    /* ===== WELCOME POPUP: WHITE opacity background + image + BUTTON ON IMAGE ===== */
+    .welcome-popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 9999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: visibility 0.2s, opacity 0.4s ease;
+      background: rgba(255, 255, 255, 0.70); /* WHITE with low opacity */
+      backdrop-filter: blur(3px);
+    }
+    
+    .welcome-popup-overlay.active {
+      visibility: visible;
+      opacity: 1;
+    }
+    
+    .popup-image-wrapper {
+      position: relative;
+      display: inline-block;
+      animation: popupScaleBounce 0.5s cubic-bezier(0.34, 1.2, 0.64, 1) forwards;
+      max-width: 90vw;
+      max-height: 90vh;
+    }
+    
+    @keyframes popupScaleBounce {
+      0% {
+        transform: scale(0.7) translateY(40px);
+        opacity: 0;
+      }
+      60% {
+        transform: scale(1.02);
+      }
+      100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
+    }
+    
+    .popup-image-wrapper img {
+      max-width: 85vw;
+      max-height: 80vh;
+      object-fit: contain;
+
+      display: block;
+      margin: 0 auto;
+    }
+    
+    /* BUTTON POSITIONED DIRECTLY ON THE IMAGE (centered at bottom) */
+    .enter-btn-on-image {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #4a8a3a, #2d6a2a);
+      border: 2px solid #ffd966;
+      padding: 12px 32px;
+      border-radius: 60px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 0.8rem;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      letter-spacing: 1px;
+      white-space: nowrap;
+      z-index: 10;
+      animation: btnPulse 1.8s infinite ease-in-out;
+    }
+    
+    @keyframes btnPulse {
+      0% { transform: translateX(-50%) scale(1); box-shadow: 0 8px 20px rgba(0,0,0,0.3); background: linear-gradient(135deg, #4a8a3a, #2d6a2a); }
+      50% { transform: translateX(-50%) scale(1.05); box-shadow: 0 12px 28px rgba(100,200,80,0.5); background: linear-gradient(135deg, #5aae4a, #3a8a2a); border-color: #fff0a0; }
+      100% { transform: translateX(-50%) scale(1); box-shadow: 0 8px 20px rgba(0,0,0,0.3); background: linear-gradient(135deg, #4a8a3a, #2d6a2a); }
+    }
+    
+    .enter-btn-on-image:hover {
+      animation: none;
+      transform: translateX(-50%) scale(1.06);
+      gap: 14px;
+      background: linear-gradient(135deg, #6abe4a, #3a8a2a);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.4);
+    }
+    
+    .enter-btn-on-image i {
+      font-size: 1rem;
+    }
+
+    @media (max-width: 700px) {
+      .slider-container { flex-direction: column; }
+      .slider-controls { flex-direction: row; }
+      .hero-left .main-title { font-size: 3rem; }
+      .eco-circle { width: 220px; height: 220px; }
+      .memo-header { flex-direction: column; align-items: flex-start; }
+      .morph-actions { flex-direction: column; align-items: flex-start; }
+      .filter-bar { flex-direction: column; align-items: stretch; }
+      .org-level { flex-direction: column; align-items: center; }
+      .connector-line { display: none; }
+      .about-wrapper { flex-direction: column; }
+      .about-image-col img { max-width: 100%; }
+      .org-card { max-width: 100%; }
+      .enter-btn-on-image { font-size: 0.8rem; padding: 8px 20px; bottom: 20px; white-space: nowrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- WELCOME POPUP: WHITE background opacity + image + BUTTON ON IMAGE -->
+  <div id="welcomePopup" class="welcome-popup-overlay">
+    <div class="popup-image-wrapper">
+      <img src="https://files.catbox.moe/tnw655.png" alt="Welcome to UC TATI GreenMetric - Protect Nature, Protect Our Future">
+      <button class="enter-btn-on-image" id="enterSiteBtn">
+       </i> Explore Website <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="logo">
+      <img src="https://i.imgur.com/BvPyzei.png" alt="UC TATI Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <span class="logo-text" style="display: none;"><i class="fas fa-university"></i> UC TATI</span>
+      <img src="https://i.imgur.com/uIDeUvJ.png" alt="U GreenMetric Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <span class="logo-text" style="display: none;"><i class="fas fa-chart-line"></i> GREENMETRIC</span>
+    </div>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#" data-nav="home">HOME</a>
+        <a href="#" data-nav="environment">ENVIRONMENT</a>
+        <a href="#" data-nav="program">PROGRAMS</a>
+        <a href="#" data-nav="target">TARGETS</a>
+        <a href="#" data-nav="contact">CONTACT</a>
+      </div>
+      <button class="search-btn" id="searchBtn"><i class="fas fa-search"></i> <span>Search</span></button>
+    </div>
+  </div>
+
+  <!-- SEARCH MODAL -->
+  <div id="searchModal" class="search-modal">
+    <button class="close-search" id="closeSearchBtn">&times;</button>
+    <div class="search-container">
+      <i class="fas fa-search" style="color: #8bcb6b; font-size: 1.3rem;"></i>
+      <input type="text" id="searchInput" placeholder="Search sustainability, programs, environment...">
+      <button id="searchSubmitBtn">Go</button>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="main-title">
+        <span class="line1">Soil to Society</span>
+        <span class="line2">Sustainable Campus</span>
+      </div>
+      <div class="description">
+        There is a moment in the journey toward sustainability where action becomes transformation. 
+        UC TATI x GreenMetric — leading the way to carbon-neutral, nature-positive campus evolution.
+      </div>
+      <button class="btn-learn" id="heroLearnBtn">LEARN MORE <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- CONTAINER SECTION (ALL ORIGINAL CONTENT PRESERVED) -->
+  <div class="container">
+    <!-- HOME PANEL -->
+    <div id="homePanel" class="panel">
+      <div class="stats">
+        <div class="stat-card"><div class="stat-number">+39</div>UI ORGANIZATION COMMITTEE</div>
+        <div class="stat-card"><div class="stat-number">+5</div>PROGRAM IMPLEMENTED</div>
+        <div class="stat-card"><div class="stat-number">+5</div>TARGETS ACHIEVED</div>
+      </div>
+      <div class="about-section">
+        <div class="about-title">About UC TATI Green Campus</div>
+        <div class="about-wrapper">
+          <div class="about-text-col">
+            <div class="about-text">
+              <p>University College TATI (UC TATI) is committed to building a sustainable, green, and inspiring campus for current and future generations under the vision <strong>"UC TATI Lestari, A Sustainable Future"</strong>.</p>
+              <p style="margin-top: 1rem;">Through the <strong>UI GreenMetric World University Ranking</strong> initiative, UC TATI actively promotes environmental sustainability across six key categories: <strong>Setting & Infrastructure, Energy & Climate Change, Waste, Water, Transportation, and Education & Research</strong>.</p>
+              <p style="margin-top: 1rem;">Every small action makes a big impact. Together, we reduce carbon emissions, save energy and water, recycle more, and create a clean, healthy learning environment for all.</p>
+            </div>
+            <div class="social-links">
+              <a href="https://www.facebook.com/uctatiofficial" class="social-icon fb" target="_blank"><i class="fab fa-facebook-f"></i></a>
+              <a href="https://www.instagram.com/uctati_official/" class="social-icon ig" target="_blank"><i class="fab fa-instagram"></i></a>
+              <a href="https://www.youtube.com/@uctatiofficial" class="social-icon yt" target="_blank"><i class="fab fa-youtube"></i></a>
+              <a href="https://www.tiktok.com/@uctati_official" class="social-icon tiktok" target="_blank"><i class="fab fa-tiktok"></i></a>
+            </div>
+          </div>
+          <div class="about-image-col"></div>
+        </div>
+      </div>
+		    <div class="solar-section">
+  <div class="solar-title">
+EPIC Solar Car (ESCAR)
+  </div>
+  <div class="solar-wrapper">
+    <div class="solar-image-col">
+      <img src="" alt="EPIC Solar Car ESCAR">
+    </div>
+    <div class="solar-text-col">
+      <div class="solar-text">
+        <p>EPIC Solar Sdn Bhd (ESSB), a subsidiary of Eastern Pacific Industrial Corporation Berhad (EPIC Berhad), unveiled its collaborative innovation with University College TATI (UC TATI), namely the EPIC Solar Car (ESCAR), which aimed at promoting sustainable development by reducing carbon emissions and promoting renewable energy. <strong>The vehicle is powered by solar energy and has no fuel usage, making it an eco-friendly alternative to conventional vehicles.</strong></p>
+        <p style="margin-top: 1rem;">Initiated in November 2022 by a project team led by ESSB General Manager Encik Fuaad Mohamed Nawawi and UC TATI Senior Lecturer Prof Madya Ts. Dr. Ruzlaini Ghoni, <strong>ESCAR was first developed for operational uses at ESSB's Solar Farm, with plans to expand its usage to the Kemaman Supply Base areas and potentially be used as a tourist vehicle.</strong></p>
+      </div>
+      <div class="social-links">
+        <a href="https://www.epicgroup.com.my/news/EPIC-Solar-Sdn-Bhd-and-University-College-TATI-Introduces-the-Revolutionary-EPIC-Solar-Car-ESCAR-for-Sustainable-Mobility" class="social-icon fb" target="_blank"><i class="fas fa-globe"></i></a>
+      </div>
+    </div>
+  </div>
+</div>
+      <div class="org-chart" style="max-width: 1400px; margin: 0 auto;">
+        <div class="org-title">UI GreenMetric Committee Structure</div>
+        <div style="text-align: center; margin-top: 1.5rem;">
+          <img src="https://i.imgur.com/LxH7ak1.png" alt="UI GreenMetric Committee Structure" style="width: 100%; max-width: 1500px; height: auto; display: inline-block; border-radius: 16px; cursor: pointer;" onclick="openOrgChartLightbox('https://i.imgur.com/LxH7ak1.png')">
+          <p style="margin-top: 0.5rem; font-size: 0.7rem; color: #4a6a3a;">Click image to enlarge →</p>
+        </div>
+      </div>
+      <div id="orgChartLightbox" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 9999; justify-content: center; align-items: center; backdrop-filter: blur(8px);">
+        <span onclick="closeOrgChartLightbox()" style="position: absolute; top: 20px; right: 35px; font-size: 40px; color: white; cursor: pointer; font-family: 'Montserrat', sans-serif; z-index: 10000;">&times;</span>
+        <img id="orgChartLightboxImg" src="" style="max-width: 90%; max-height: 90%; border-radius: 12px; box-shadow: 0 0 30px rgba(0,0,0,0.5);">
+      </div>
+    </div>
+
+    <!-- ENVIRONMENT PANEL -->
+    <div id="envPanel" class="panel">
+      <h4> Environment & Ecology</h4>
+      <div class="gallery-section">
+        <div class="gallery-title"> UC TATI Green Posters & Campaigns</div>
+        <div class="gallery-desc">Official sustainability posters implemented across campus from recycling drives to energy conservation.</div>
+        <div class="poster-slider">
+          <div class="slider-container">
+            <div class="slider-controls"><button class="slider-btn" id="prevSlideBtn"><i class="fas fa-chevron-left"></i></button></div>
+            <div class="slider-main"><img id="mainPosterImg" src="https://i.imgur.com/XyMacKe.jpeg" alt="Campus Poster"><div class="slide-caption" id="posterCaption">🌊 Water Conservation Campaign - Every drop counts!</div><div class="action-buttons"><button class="gallery-action" id="enlargeBtn"><i class="fas fa-expand"></i> Enlarge</button><button class="gallery-action" id="downloadPosterBtn"><i class="fas fa-download"></i> Download Image</button></div></div>
+            <div class="slider-controls"><button class="slider-btn" id="nextSlideBtn"><i class="fas fa-chevron-right"></i></button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROGRAM PANEL -->
+    <div id="progPanel" class="panel">
+      <h4> Sustainability Programs & Highlights</h4>
+      <div class="filter-bar"><div class="filter-label"><i class="fas fa-filter"></i> Filter by Year:</div><div class="filter-buttons" id="filterButtons"><button class="filter-btn active" data-filter="all">All</button><button class="filter-btn" data-filter="2025">2025</button><button class="filter-btn" data-filter="2026">2026</button></div><div class="sort-buttons" id="sortButtons"><button class="sort-btn active" data-sort="newest"><i class="fas fa-sort-amount-down"></i> Newest First</button><button class="sort-btn" data-sort="oldest"><i class="fas fa-sort-amount-up"></i> Oldest First</button></div></div>
+      <div class="programs-morph-grid" id="morphProgramsGrid"></div>
+    </div>
+
+    <!-- TARGET PANEL - 6 COLLAPSIBLE MEMOS -->
+    <div id="targetPanel" class="panel">
+      <h4>Targets & Achievements</h4>
+      
+      <!-- MEMO 1: Green Day 5S UC TATI 2026 -->
+      <div class="collapsible-memo">
+        <div class="memo-header" id="memoHeader1">
+          <div class="memo-title-area">
+            <i class="fas fa-file-pdf"></i>
+            <h4>Green Day 5S UC TATI 2026 Implementation Notice</h4>
+          </div>
+          <div class="memo-stats">
+            <div class="view-badge"><i class="fas fa-eye"></i> <span id="viewCount1">0</span> views</div>
+            <i class="fas fa-chevron-down toggle-icon" id="toggleIcon1"></i>
+          </div>
+        </div>
+        <div class="memo-content" id="memoContent1">
+          <div class="memo-inner">
+            <div class="pdf-viewer">
+              <iframe id="pdfFrame1" src="https://drive.google.com/file/d/16zoP9RWxlOY5OerRau0-OK6LzLBKlxPZ/preview" title="Green Day 5S Memo"></iframe>
+            </div>
+            <div class="pdf-actions">
+              <button class="pdf-btn" id="downloadPdfBtn1"><i class="fas fa-download"></i> Download Memo (PDF)</button>
+            </div>
+            <p style="font-size:0.7rem; margin-top:0.8rem; text-align:center; opacity:0.8;"><i class="fas fa-info-circle"></i><font color="white">Official Memo: Green Day 5S UC TATI 2026 Implementation Notice</font></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MEMO 2: UI GreenMetric Workshop -->
+      <div class="collapsible-memo">
+        <div class="memo-header" id="memoHeader2">
+          <div class="memo-title-area">
+            <i class="fas fa-file-pdf"></i>
+            <h4>Workshop on UI GreenMetric World University Ranking (2nd Edition)</h4>
+          </div>
+          <div class="memo-stats">
+            <div class="view-badge"><i class="fas fa-eye"></i> <span id="viewCount2">0</span> views</div>
+            <i class="fas fa-chevron-down toggle-icon" id="toggleIcon2"></i>
+          </div>
+        </div>
+        <div class="memo-content" id="memoContent2">
+          <div class="memo-inner">
+            <div class="pdf-viewer">
+              <iframe id="pdfFrame2" src="https://drive.google.com/file/d/1bL73ij37oyKOhx_k-UlVy3FTr9GcpQcJ/preview" title="GreenMetric Workshop Memo"></iframe>
+            </div>
+            <div class="pdf-actions">
+              <button class="pdf-btn" id="downloadPdfBtn2"><i class="fas fa-download"></i> Download Memo (PDF)</button>
+            </div>
+            <p style="font-size:0.7rem; margin-top:0.8rem; text-align:center; opacity:0.8;"><i class="fas fa-info-circle"></i><font color="white">Official Memo: Workshop on UI GreenMetric World University Ranking (2nd Edition), UC TATI</font></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MEMO 3: Campus Tree Planting Initiative -->
+      <div class="collapsible-memo">
+        <div class="memo-header" id="memoHeader3">
+          <div class="memo-title-area">
+            <i class="fas fa-file-pdf"></i>
+            <h4>Green Tariff Subscription Renew</h4>
+          </div>
+          <div class="memo-stats">
+            <div class="view-badge"><i class="fas fa-eye"></i> <span id="viewCount3">0</span> views</div>
+            <i class="fas fa-chevron-down toggle-icon" id="toggleIcon3"></i>
+          </div>
+        </div>
+        <div class="memo-content" id="memoContent3">
+          <div class="memo-inner">
+            <div class="pdf-viewer">
+              <iframe id="pdfFrame3" src="https://drive.google.com/file/d/14UCQdEvjwRbJqW9JH5ZcYe4XBOShGBRI/preview" title="Tree Planting Memo"></iframe>
+            </div>
+            <div class="pdf-actions">
+              <button class="pdf-btn" id="downloadPdfBtn3"><i class="fas fa-download"></i> Download Memo (PDF)</button>
+            </div>
+            <p style="font-size:0.7rem; margin-top:0.8rem; text-align:center; opacity:0.8;"><i class="fas fa-info-circle"></i><font color="white">Official Cert: Green Tariff Subscription Renew</font></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MEMO 4: Zero Waste Campus Implementation -->
+      <div class="collapsible-memo">
+        <div class="memo-header" id="memoHeader4">
+          <div class="memo-title-area">
+            <i class="fas fa-file-pdf"></i>
+            <h4>Knowledge Sharing at International Level: Regional Information Session 2026 (UI GreenMetric 2026)
+</h4>
+          </div>
+          <div class="memo-stats">
+            <div class="view-badge"><i class="fas fa-eye"></i> <span id="viewCount4">0</span> views</div>
+            <i class="fas fa-chevron-down toggle-icon" id="toggleIcon4"></i>
+          </div>
+        </div>
+        <div class="memo-content" id="memoContent4">
+          <div class="memo-inner">
+            <div class="pdf-viewer">
+             <iframe id="pdfFrame2" src="https://drive.google.com/file/d/1b8dEBiEmprHfgUM--BR5H0dSbV46TYin/preview" title="GreenMetric Workshop Memo"></iframe>
+            </div>
+            <div class="pdf-actions">
+              <button class="pdf-btn" id="downloadPdfBtn4"><i class="fas fa-download"></i> Download Memo (PDF)</button>
+            </div>
+            <p style="font-size:0.7rem; margin-top:0.8rem; text-align:center; opacity:0.8;"><i class="fas fa-info-circle"></i><font color="white">Official Memo: Knowledge Sharing at International Level: Regional Information Session 2026 (UI GreenMetric 2026)
+</font></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MEMO 5: Renewable Energy Integration Plan -->
+      <div class="collapsible-memo">
+        <div class="memo-header" id="memoHeader5">
+          <div class="memo-title-area">
+            <i class="fas fa-file-pdf"></i>
+            <h4>Coordination Meeting on Submission of Data and Documents for UI GreenMetric UC TATI
+</h4>
+          </div>
+          <div class="memo-stats">
+            <div class="view-badge"><i class="fas fa-eye"></i> <span id="viewCount5">0</span> views</div>
+            <i class="fas fa-chevron-down toggle-icon" id="toggleIcon5"></i>
+          </div>
+        </div>
+        <div class="memo-content" id="memoContent5">
+          <div class="memo-inner">
+            <div class="pdf-viewer">
+            <iframe id="pdfFrame4" src="https://drive.google.com/file/d/1-fhiorlLupe81Sa1Kwku1JvbPBySHgb6/preview" title="Zero Waste Memo"></iframe>
+            </div>
+            <div class="pdf-actions">
+              <button class="pdf-btn" id="downloadPdfBtn5"><i class="fas fa-download"></i> Download Memo (PDF)</button>
+            </div>
+            <p style="font-size:0.7rem; margin-top:0.8rem; text-align:center; opacity:0.8;"><i class="fas fa-info-circle"></i><font color="white">Official Memo: Coordination Meeting on Submission of Data and Documents for UI GreenMetric UC TATI
+</font></p>
+          </div>
+        </div>
+      </div>
+
+        </div>
+
+    <!-- CONTACT PANEL -->
+    <div id="contactPanel" class="panel">
+      <h3><i class="fas fa-envelope"></i> Contact Us</h3>
+      <div class="stats" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+        <div class="stat-card"><i class="fas fa-map-marker-alt"></i><br>University College TATI (UC TATI), Kampus TATIUC, Teluk Kalong, 24000 Kemaman, Terengganu, Malaysia.</div>
+        <div class="stat-card"><i class="fas fa-phone"></i><br>+09-860 1000</div>
+        <div class="stat-card"><i class="fas fa-envelope"></i><br>pr@uctati.edu.my</div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-content">
+        <img src="https://i.imgur.com/us2r8dZ.png" alt="UC TATI Logo" class="footer-logo" onerror="this.style.display='none';">
+        <div class="footer-text">
+          <div>© Copyright 2026 UC TATI | www.uctati.edu.my - All Rights Reserved</div>
+          <div class="footer-rights">Hak Milik Penuh Kerajaan Negeri Terengganu | UC TATI : DKU006(T)</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightboxModal" class="lightbox">
+    <button class="close-lightbox" id="closeLightboxBtn">&times;</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="Enlarged Poster">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+    <button id="lightboxDownloadBtn" class="download-lightbox-btn"><i class="fas fa-download"></i> Download this image</button>
+  </div>
+
+  <script>
+    // ========== WELCOME POPUP: WHITE opacity background + CUSTOM VOICE + BUTTON ON IMAGE ==========
+    const popupOverlay = document.getElementById('welcomePopup');
+    const enterBtn = document.getElementById('enterSiteBtn');
+    
+    window.addEventListener('load', () => {
+      popupOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      
+      // CUSTOM VOICE SPEECH
+      const welcomeMessage = "Hi i'm Leo welcome to uigreen uctati website, Protect Nature, Protect Our Future";
+      const utterance = new SpeechSynthesisUtterance(welcomeMessage);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.9;
+      utterance.pitch = 1.1;
+      utterance.volume = 1;
+      setTimeout(() => {
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utterance);
+      }, 300);
+    });
+    
+    function enterWebsite() {
+      popupOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+      window.speechSynthesis.cancel();
+    }
+    
+    if (enterBtn) {
+      enterBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        enterWebsite();
+      });
+    }
+    
+    popupOverlay.addEventListener('click', (e) => {
+      if (e.target === popupOverlay) {
+        enterWebsite();
+      }
+    });
+    
+    // ========== POSTER GALLERY DATA (full original) ==========
+    const posters = [
+      { url: "https://i.imgur.com/FnJKd1a.jpeg", caption: "The poster promotes “Day Without Car – UC TATI”, a Car-Free Campus Day held on 25 May 2026 inside the university campus (designated car-free zones) involving students and staff." },
+      { url: "https://i.imgur.com/UhZvh93.jpeg", caption: "UC TATI promotes a sustainable campus through six green actions: Save Energy, Save Water, Recycle More, Go Paperless, Promote Sustainability, and Embrace Green Practices. Every small action makes a big impact." },
+      { url: "https://i.imgur.com/b1XXrXb.jpeg", caption: "This poster highlights the key important dates for UC TATI's participation in the UI GreenMetric ranking. It calls everyone to work together towards a sustainable and globally competitive campus." },
+      { url: "https://i.imgur.com/FW6TaJE.jpeg", caption: "UC TATI is organizing a Health Day and Green Day Squad Clean-Up event on Thursday, 21 May 2026, at 8:00 AM in the UC TATI area, with the theme Color Green. " },
+      { url: "https://i.imgur.com/eLDuCZO.jpeg", caption: "UC TATI is launching a Paperless Meeting Campaign to move towards a smart, efficient, and sustainable working culture." },
+      { url: "https://i.imgur.com/xiIfEyl.jpeg", caption: "This poster outlines the key dates and waste collection program for UC TATI's sustainability initiative, running from 21 May 2026 to 30 June 2026. " },
+      { url: "https://i.imgur.com/cadGKR6.jpeg", caption: "This poster is a traffic dashboard report for UC TATI Campus in April 2026. It summarizes how many vehicles entered through the campus security post, highlights daily patterns, and suggests improvements." },
+      { url: "https://i.imgur.com/v3YJfbB.jpeg", caption: "UC TATI’s Green Day 5S Program, an environmental initiative to promote cleanliness, recycling, and sustainability across the campus." },
+      { url: "https://i.imgur.com/WZqpSpQ.jpeg", caption: "A friendly competition to motivate departments to set up and maintain recycling corners, reinforcing UC TATI’s environmental culture." },
+      { url: "https://i.imgur.com/L2ocwOz.jpeg", caption: "Emphasizes energy-saving discipline by introducing a financial penalty for carelessness, reinforcing UC TATI’s commitment to sustainability." },
+      { url: "https://i.imgur.com/UlFl5Ls.jpeg", caption: "UC TATI’s April–June 2026 programs focus on green campus sustainability through traffic monitoring, recycling, energy-saving surcharges, clean-up drives, and plogging activities." }
+    ];
+
+    let currentIndex = 0;
+    const mainImg = document.getElementById('mainPosterImg');
+    const captionEl = document.getElementById('posterCaption');
+    function updateSlide(index) { mainImg.src = posters[index].url; captionEl.innerHTML = posters[index].caption; }
+    document.getElementById('prevSlideBtn').onclick = () => { currentIndex = (currentIndex-1+posters.length)%posters.length; updateSlide(currentIndex); };
+    document.getElementById('nextSlideBtn').onclick = () => { currentIndex = (currentIndex+1)%posters.length; updateSlide(currentIndex); };
+    updateSlide(0);
+
+    const lightbox = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    document.getElementById('enlargeBtn').onclick = () => { lightboxImg.src = posters[currentIndex].url; lightboxCaption.innerText = posters[currentIndex].caption; lightbox.classList.add('active'); };
+    document.getElementById('closeLightboxBtn').onclick = () => lightbox.classList.remove('active');
+    lightbox.onclick = (e) => { if(e.target === lightbox) lightbox.classList.remove('active'); };
+    async function downloadImage(url, filename) { try { const res = await fetch(url); const blob = await res.blob(); const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = filename; link.click(); URL.revokeObjectURL(link.href); } catch { alert('Right-click save works'); } }
+    document.getElementById('downloadPosterBtn').onclick = () => downloadImage(posters[currentIndex].url, `poster_${currentIndex+1}.png`);
+    document.getElementById('lightboxDownloadBtn').onclick = () => downloadImage(lightboxImg.src, 'enlarged_poster.jpg');
+
+    // Panel navigation
+    const homePanel = document.getElementById('homePanel'), envPanel = document.getElementById('envPanel'), progPanel = document.getElementById('progPanel'), targetPanel = document.getElementById('targetPanel'), contactPanel = document.getElementById('contactPanel');
+    const allPanels = [homePanel, envPanel, progPanel, targetPanel, contactPanel];
+    function hideAll() { allPanels.forEach(p => p.classList.remove('active')); }
+
+    homePanel.classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(link => { link.onclick = (e) => { e.preventDefault(); hideAll(); const nav = link.dataset.nav; if(nav==='home') homePanel.classList.add('active'); else if(nav==='environment') envPanel.classList.add('active'); else if(nav==='program') progPanel.classList.add('active'); else if(nav==='target') targetPanel.classList.add('active'); else if(nav==='contact') contactPanel.classList.add('active'); window.scrollTo({top:550, behavior:'smooth'}); }; });
+    document.getElementById('heroLearnBtn').onclick = () => { hideAll(); homePanel.classList.add('active'); window.scrollTo({top:550, behavior:'smooth'}); };
+
+    // Search
+    const searchBtn = document.getElementById('searchBtn'), searchModal = document.getElementById('searchModal'), closeSearchBtn = document.getElementById('closeSearchBtn'), searchInput = document.getElementById('searchInput'), searchSubmitBtn = document.getElementById('searchSubmitBtn');
+    searchBtn.onclick = () => { searchModal.classList.add('active'); searchInput.focus(); };
+    function closeModal() { searchModal.classList.remove('active'); searchInput.value = ''; }
+    closeSearchBtn.onclick = closeModal;
+    searchModal.onclick = (e) => { if(e.target === searchModal) closeModal(); };
+    function performSearch() { const q = searchInput.value.toLowerCase().trim(); if(!q) { alert('Enter term'); return; } closeModal(); let found = false; const panelsList = [{ panel: envPanel, keywords: ['environment','ecology','water','poster'] }, { panel: progPanel, keywords: ['program','fellowship','tree'] }, { panel: targetPanel, keywords: ['target','achievement','carbon','pdf','memo'] }, { panel: homePanel, keywords: ['about','home','organization'] }]; panelsList.forEach(item => { if(item.keywords.some(kw => kw.includes(q) || q.includes(kw))) { hideAll(); item.panel.classList.add('active'); window.scrollTo({ top: 550, behavior: 'smooth' }); found = true; } }); if(q.includes('co2') || q.includes('emission')) { window.scrollTo({ top: 450, behavior: 'smooth' }); found = true; } if(!found) alert(`No results for "${q}".`); }
+    searchSubmitBtn.onclick = performSearch;
+    searchInput.onkeypress = (e) => { if(e.key === 'Enter') performSearch(); };
+
+    // Programs data
+    const programsData = [
+      { year: "18 May 2025", yearValue: 2025, title: "Forest Restoration Campaign", description: "The Forest Restoration Campaign 2025 at Taman Eko Rimba Air Menderu engaged students and volunteers in forest restoration and environmental conservation activities, promoting sustainability and a greener future through collective action and environmental awareness.", img: "https://i.imgur.com/UICeJSk.jpeg", fbPostUrl: "https://www.facebook.com/uctati/posts/forest-restoration-campaign-2025" },
+      { year: "23 May 2025", yearValue: 2025, title: "Plogging Hero 1.0", description: "The \"Geng Plastik Ija\" program was successfully held at Jetty Cruise Beach, Kijal. Organized under the Academic Advisory Program of the Department of Foundation Studies, the initiative aimed to instill social responsibility among foundation students by promoting beach cleanliness and environmental conservation.", img: "https://i.imgur.com/SD4bNcc.jpeg", fbPostUrl: "https://www.facebook.com/share/p/18ztxRX9sC/" },
+      { year: "26 June 2025", yearValue: 2025, title: "Thematic Fun Walk & Aerobics program", description: "The Black Magic Plastic Competition involved a campus-wide litter collection activity aimed at fostering environmental awareness and encouraging students to take responsibility for maintaining a clean and sustainable campus environment.", img: "https://i.imgur.com/HYC1utH.jpeg", fbPostUrl: "https://www.facebook.com/share/p/1PL3RAVrvn/" },
+      { year: "18 Sept 2025", yearValue: 2025, title: "Largest Tree Planting Event", description: "Students from UC TATI City Campus and other higher education institutions participated in a 10,000 Gelam saplings replanting program at Setiu Wetlands State Park, Terengganu, organized by Benua Hijau and recognized by the Malaysia Book of Records.", img: "https://i.imgur.com/OZQLVOI.jpeg", fbPostUrl: "https://www.facebook.com/share/p/1P3R4BPomr/" },
+      { year: "09 May 2026", yearValue: 2026, title: "Plogging Hero 2.0", description: "The Plogging Hero 2.0 program, organized by the Department of Foundation Studies, UC TATI, in collaboration with Geng Plastik Ija, Tosoh Advanced Material Sdn. Bhd., and JPKK, was held at Tanjung Kuala Kemasik Beach, Kemaman on 9 May 2026.", img: "https://i.imgur.com/zuSXnuf.jpeg", fbPostUrl: "https://www.facebook.com/share/p/1BtYYU2MmB/" },
+      { year: "01 Feb 2026", yearValue: 2026, title: "Talk: Utilization of Waste for Renewable Energy Production", description: "University College TATI (UC TATI) organized a knowledge-sharing session entitled “Utilization of Waste for Renewable Energy Production,” delivered by Ir. Arif Setyo Nugroho, S.T., M.T., Head of STTW Surakarta.", img: "https://i.imgur.com/FdEKOdr.jpeg", fbPostUrl: "https://www.facebook.com/share/p/18Yxh27QPo/?mibextid=wwXIfr" },
+      { year: "03 June 2026", yearValue: 2026, title: "UC TATI Green Day 5s", description: "This program is through 5S mutual cooperation activities, recycling waste separation and the \"1 Building 1 Recycle Corner\" initiative. This program not only reflects the spirit of togetherness among campus residents, but also strengthens UC TATI's commitment to environmental sustainability.", img: "https://i.imgur.com/WReaNCI.jpeg", fbPostUrl: "https://www.facebook.com/share/p/1FXaZPGHWp/" },
+      { year: "11 June 2026", yearValue: 2026, title: "Recycle Corner Competition", description: "UC TATI is organizing a Recycle Corner Competition under the theme One Building, One Recycle Corner, encouraging every department to establish and maintain a dedicated recycling area as part of the institution’s sustainability and 5S initiatives.", img: "https://i.imgur.com/imyxdiR.jpeg", fbPostUrl: "" }
+    ];
+    
+    const morphGrid = document.getElementById('morphProgramsGrid');
+    function renderCards(data) { morphGrid.innerHTML = ''; data.forEach(prog => { const card = document.createElement('div'); card.className = 'morph-card'; card.innerHTML = `<div class="morph-img-area"><img class="morph-img" src="${prog.img}" alt="${prog.title}" onerror="this.src='https://placehold.co/600x400/2c5a2a/aaff99?text=UC+TATI+Event'"><div class="morph-year"><i class="far fa-calendar-alt"></i> ${prog.year}</div></div><div class="morph-content"><div class="morph-title"><i class="fas fa-leaf"></i> ${prog.title}</div><div class="morph-desc">${prog.description}</div><div class="morph-actions"><div class="share-group"><a href="#" class="share-btn share-fb" data-url="${prog.fbPostUrl}"><i class="fab fa-facebook-f"></i></a><a href="#" class="share-btn share-wa" data-text="${prog.title}" data-url="${window.location.href}"><i class="fab fa-whatsapp"></i></a><a href="#" class="share-btn share-ig" data-text="${prog.title}" data-url="${window.location.href}"><i class="fab fa-instagram"></i></a></div><a href="${prog.fbPostUrl}" class="readmore-link" target="_blank"><i class="fas fa-book-open"></i> Read More</a></div></div>`; card.querySelector('.morph-img').addEventListener('click', () => { lightboxImg.src = prog.img; lightboxCaption.innerText = `${prog.title} (${prog.year})`; lightbox.classList.add('active'); }); card.querySelector('.share-fb')?.addEventListener('click', (e) => { e.preventDefault(); window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(prog.fbPostUrl)}`, '_blank'); }); card.querySelector('.share-wa')?.addEventListener('click', (e) => { e.preventDefault(); window.open(`https://wa.me/?text=${encodeURIComponent(prog.title + ' - ' + window.location.href)}`, '_blank'); }); card.querySelector('.share-ig')?.addEventListener('click', (e) => { e.preventDefault(); navigator.clipboard.writeText(`${prog.title} - ${window.location.href}`); alert(`📋 Copied! Share on Instagram`); }); morphGrid.appendChild(card); }); }
+    let currentFilter = 'all', currentSort = 'newest';
+    function filterAndSort() { let filtered = [...programsData]; if (currentFilter !== 'all') filtered = filtered.filter(p => p.yearValue === parseInt(currentFilter)); filtered.sort((a,b) => currentSort === 'newest' ? new Date(b.year) - new Date(a.year) : new Date(a.year) - new Date(b.year)); renderCards(filtered); }
+    renderCards(programsData);
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); currentFilter = btn.dataset.filter; filterAndSort(); }));
+    document.querySelectorAll('.sort-btn').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('.sort-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); currentSort = btn.dataset.sort; filterAndSort(); }));
+
+    // Collapsible memo view counters
+       // ========== COLLAPSIBLE MEMO FUNCTIONALITY FOR 6 MEMOS ==========
+	  // Fix for all memo view counters - store counts in localStorage
+for(let i = 1; i <= 6; i++) {
+  const viewSpan = document.getElementById(`viewCount${i}`);
+  if(viewSpan) {
+    let storedCount = localStorage.getItem(`memoViewCount_${i}`);
+    if(storedCount === null) {
+      // Set initial count based on memo number
+      let initialCount = 0;
+      if(i === 1) initialCount = 1247;  // Keep your original starting number
+      localStorage.setItem(`memoViewCount_${i}`, initialCount);
+      viewSpan.innerText = initialCount;
+    } else {
+      viewSpan.innerText = storedCount;
+    }
+    
+    // Add click listener to increment when someone views
+    const memoContent = document.getElementById(`memoContent${i}`);
+    if(memoContent && !memoContent.hasAttribute('data-view-counted')) {
+      memoContent.setAttribute('data-view-counted', 'true');
+      // Only increment when memo is opened
+      const memoHeader = document.getElementById(`memoHeader${i}`);
+      if(memoHeader) {
+        memoHeader.addEventListener('click', function() {
+          let current = parseInt(viewSpan.innerText);
+          current++;
+          viewSpan.innerText = current;
+          localStorage.setItem(`memoViewCount_${i}`, current);
+        }, { once: true });
+      }
+    }
+  }
+}
+    for(let i = 1; i <= 6; i++) {
+      const memoHeader = document.getElementById(`memoHeader${i}`);
+      const memoContent = document.getElementById(`memoContent${i}`);
+      const toggleIcon = document.getElementById(`toggleIcon${i}`);
+      let isOpen = false;
+      
+      if(memoHeader) {
+        memoHeader.addEventListener('click', () => {
+          isOpen = !isOpen;
+          if(isOpen) {
+            memoContent.classList.add('open');
+            toggleIcon.classList.remove('fa-chevron-down');
+            toggleIcon.classList.add('fa-chevron-up');
+          } else {
+            memoContent.classList.remove('open');
+            toggleIcon.classList.remove('fa-chevron-up');
+            toggleIcon.classList.add('fa-chevron-down');
+          }
+        });
+      }
+      
+      const downloadBtn = document.getElementById(`downloadPdfBtn${i}`);
+      if(downloadBtn) {
+        downloadBtn.addEventListener('click', () => {
+          window.open('https://drive.google.com/file/d/16zoP9RWxlOY5OerRau0-OK6LzLBKlxPZ/view?usp=sharing', '_blank');
+        });
+      }
+    }
+																				 
+    
+    function animateStatNumbers() { document.querySelectorAll('.stat-number').forEach(stat => { const val=parseInt(stat.innerText.replace(/[^0-9]/g,'')); if(isNaN(val)) return; let curr=0, step=val/40; const update = () => { curr+=step; if(curr<val){ stat.innerText=Math.floor(curr)+stat.innerText.replace(/[0-9]/g,''); requestAnimationFrame(update); } else stat.innerText=val+stat.innerText.replace(/[0-9]/g,''); }; update(); }); }
+    animateStatNumbers();
+    
+    function openOrgChartLightbox(url){ const lb=document.getElementById('orgChartLightbox'), img=document.getElementById('orgChartLightboxImg'); if(lb&&img){ img.src=url; lb.style.display='flex'; document.body.style.overflow='hidden'; } else window.open(url,'_blank'); }
+    function closeOrgChartLightbox(){ const lb=document.getElementById('orgChartLightbox'); if(lb){ lb.style.display='none'; document.body.style.overflow=''; } }
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeOrgChartLightbox(); });
+  </script>
+</body>
+</html>
